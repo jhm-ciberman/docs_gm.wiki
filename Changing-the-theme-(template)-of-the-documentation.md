@@ -32,4 +32,4 @@ Check the help for the `generate` command with `docs_gm generate --help` to see 
 
 ## Custom templates
 
-You can create custom HTML templates and use them with docs_gm. Refer to [this page](./custom_templates.md) for how to create a custom template.
+You can create custom HTML templates and use them with docs_gm. Refer to [this page](./Creating-custom-templates) for how to create a custom template.
