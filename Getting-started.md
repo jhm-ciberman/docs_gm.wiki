@@ -1,0 +1,103 @@
+## ☁️ Installation
+
+Install [Node JS from the official website](https://nodejs.org/).
+Then open the windows console and install it with the following command:
+
+```bash
+npm install -g docs_gm
+```
+
+To view the HELP of docs_gm run:
+
+```bash
+docs_gm --help
+```
+
+You can also see the help for some specific command:
+
+```bash
+docs_gm generate --help
+```
+
+----------
+
+## ❓ How to use it
+
+### > First: Document your project
+
+You will need to document your scripts following JSDoc syntax. You can learn more about in the [official JSDoc website](http://usejsdoc.org/)
+
+For example:  In the script `my_script`
+
+```js
+/// my_script(coffee_type, cakes_number [, clean_after_work]);
+/**
+ * This script will do a lot of things. Like make
+ * coffee, and bake a cake. It will return the
+ * index of the generated breakfast.
+ *
+ * @param {string} coffee_type - The type of coffee
+ * you want
+ * @param {integer} cakes_number - The number of cakes
+ * to bake.
+ * @param {boolean} [clean_after_work] - Specify if the
+ * table must be cleaned after the baking process.
+ * The default is true.
+ *
+ * @returns {Breakfast} The index of the generated
+ * breakfast.
+ */
+
+if (argument[0] === "latte") {
+   // your code here...
+   // blah blah blah
+   // more code
+}
+return foo;
+```
+
+docs_gm supports both `/// triple slash comments` and `/** JSDoc single line and multiline comments */`
+
+The following JSDoc tags are supported by gm_docs:
+
+- [`@description`, `@desc`, and inline description (like the above example)](http://usejsdoc.org/tags-description.html)
+- [`@param`, `@arg`, `@argument`](http://usejsdoc.org/tags-param.html)
+- [`@returns`, `@return`](http://usejsdoc.org/tags-returns.html)
+- [`@private`](http://usejsdoc.org/tags-private.html)
+- [`@function`, `@func`, `@method`](http://usejsdoc.org/tags-function.html)
+- [`@example`](http://usejsdoc.org/tags-example.html)
+- More tags will be supported in the next updates
+
+### > Second: Run gm_docs from the command line
+
+Navigate to the directory you have your GameMaker project. For example, for GameMaker:
+
+```bash
+cd C:\Users\YOUR_USER\Documents\GameMaker\Projects\my-project-name
+```
+
+or for GameMaker:Studio 2 (windows)
+
+```bash
+cd C:\Users\YOUR_USER\Documents\GameMakerStudio2\my-project-name
+```
+
+To GENERATE the documentation for the current project run:
+
+```bash
+docs_gm generate
+```
+
+If you want to change the default (Ugly) configuration run the following command and follow the instructions on the screen to add the configuration file to your project.
+
+```bash
+docs_gm init
+```
+
+You must follow the instructions that appears on the console and then you can edit the configuration file with any text editor and re-run `docs_gm generate`.
+
+You can also override some specific configuration using the arguments on the console. For example, to change the design to use:
+
+```bash
+docs_gm generate --design myDesignName
+```
