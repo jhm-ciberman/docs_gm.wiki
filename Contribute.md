@@ -1,6 +1,6 @@
 # Contribute
 
-If you want to contribute with the code, first create a fork, then clone it in your local computer (`git clone <REPO URL>`) and then run `npm install` to install all dependencies.
+If you want to contribute with the code, first create a fork, then clone it in your local computer (`git clone <YOUR FORKED REPO URL>`) and then run `npm install` to install all dependencies.
 
 If you use Visual Studio Code as your editor, the project will have configured some tasks to compile and build the typescript faster.
 
