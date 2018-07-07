@@ -63,6 +63,10 @@ The `docs_gm.json` file looks like this:
                 "noReturnType": {
 			"ignore": true,
 			"warn": true
+		},
+                "duplicatedParams": {
+			"ignore": true,
+			"warn": true
 		}
 	}
 }
