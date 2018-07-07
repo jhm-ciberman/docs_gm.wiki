@@ -166,6 +166,10 @@ This rule fails if the script has a return statement but has not documentation f
 
 This rule fails if the script has no data type for the returned value
 
+- `"duplicatedParams"` (Type: ValidationRuleConfig object, see below)
+
+This rule fails if the script has no one or more duplicated param (argument) name.
+
 # ValidationRuleConfig object
 
 Defines a rule to validate a script resource. If the script fails a validation rule, then the script is excluded from the documentation (If `"ignore"` is set to true). Optionally, you can also show a message on the console (If `"warn"` is set to true). Both options are true by default for all rules. 
