@@ -1,4 +1,4 @@
-# Changing the template
+# Included templates
 
 `docs_gm` includes one integrated default template called `docs_gm-basic`.
 
