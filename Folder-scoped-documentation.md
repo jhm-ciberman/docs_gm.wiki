@@ -13,7 +13,7 @@ For example:
     - inventory_draw [script]
 ```
 
-Inside FOLDER_inventory_system script you can write something like this:
+Inside `FOLDER_inventory_system` script you can write something like this:
 
 ```js
 /**
