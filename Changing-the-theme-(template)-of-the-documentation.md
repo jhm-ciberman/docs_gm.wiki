@@ -1,4 +1,4 @@
-## Changing the template
+# Changing the template
 
 `docs_gm` includes one integrated default template called `docs_gm-basic`.
 
@@ -16,7 +16,7 @@ docs_gm generate --template awesome-template
 
 Check the help for the `generate` command with `docs_gm generate --help` to see all the possible values that can be overwritten in the console.
 
-## Custom templates
+# Custom templates
 
 You can create custom HTML templates and use them with docs_gm. Refer to [this page](./Creating-custom-templates) for how to create a custom template.
 
