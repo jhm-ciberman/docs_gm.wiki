@@ -10,7 +10,8 @@ Example of a template folder:
   - `package.json`
   - `template.json`
   - `src/`
-    - `index.njk`
+    - `index-scripts.njk`
+    - `index-folder.njk`
     - `helper-files.njk`
     - `another-template-files.njk`
   - `css/`
@@ -18,10 +19,6 @@ Example of a template folder:
     - `styles.css`
   - `js/`
     - `main.js`
-
-Each ***template*** have multiple ***designs***. Each design is a variation of your template. 
-
-> *For example*, possible designs for one imaginary template are: `onepage-blue`, `onepage-orange`, `multipage-blue` and `multipage-orange`.
 
 ## Creating a package.json file
 
@@ -50,59 +47,52 @@ The `template.json` file describes your template, and each design that your temp
 
 ```json
 {
-    "author": "YOUR NAME",
-    "description": "TEMPLATE SHORT DESCRIPTION",
-    "web": "YOUR WEB OR GITHUB URL",
-    "defaultDesign": "onepage",
-    "designs": {
-        "onepage": {
-            "displayName": "One Page Awesome",
-            "copy": ["css/**/*", "js/**/*"],
-            "index": "src/index.njk",
-        }
+    "name": "My Awesome template",
+    "author": "Your name",
+    "description": "A short description for your template.",
+    "web": "Your web or github link",
+    "copy": ["css/**/*", "js/**/*"],
+    "pages": {
+        "script": "src/script.njk",
+        "folder": "src/folder.njk"
     }
 }
 ```
 
 ### Template
 
+- `"name"`: **{string}** (required)  The display name of the template. It can be shown on the screen. Examples: `"My super awesome template"`
 - `"author"`: **{string}** (required)  Is your name, or the name of the person who made the template.
 - `"description"`: **{string}** (required) A short template description.
 - `"web"`: **{string}** (required) Your website URL or github/repo link
-- `"defaultDesign"`: **{string}** (required) The default design name for the Template. That is the design that `docs_gm` should use if no design is specified.
-- `"designs"`: **{ DesignMap }** (required)  An object containing all the designs that this template Supports.
+- `"copy"`: **{array of strings}** (optional)  An array of files to copy for this design. The array can be a glob. More info about globs [here](https://github.com/isaacs/node-glob). You can also use [negated globs](https://github.com/sindresorhus/globby). If omitted, the default for the `"copy"` will be `["**/*", "!template.json", "!*.njk", "!package.json"]`. (All files and folders will be copied except for template.json, package.json and all files with *.njk extension).
 
-### DesignMap
+### Pages
 
-Each key in the design map the name of one different design. Each value is an object with the design data.
-In the above example, the template has only one design named `onepage`.
-
-### Design
-
-- `"displayName"`: **{string}** (required)  The display name of the design. It can be shown on the screen. Examples: `"My super awesome design"`. Try to avoid using the word "Design" in the name.
-- `"index"`: **{string}** (required) The path of the *.njk file that will be used to render **each** resource and folder documentation. That is the entry file of your design.
-- `"copy"`: **{string}** (optional)  An array of files to copy for this design. The array can be a glob. More info about globs [here](https://github.com/isaacs/node-glob). You can also use [negated globs](https://github.com/sindresorhus/globby). If omitted, the default for the `"copy"` will be `["**/*", "!template.json", "!*.njk", "!package.json"]`. (All files and folders will be copied except for template.json, package.json and all files with *.njk extension).
-
+- `"script"`: **{string}** (required) The path of the *.njk file that will be used to render **each** script.
+- `"folder"`: **{string}** (required) The path of the *.njk file that will be used to render **each** folder.
 
 ## Template Pages
 
 Each page is a `*.njk` file, that is a simple HTML file that uses Nunjucks templating. You can name your template pages files however you want. If you want autocomplete options for Nunjucks tags in your text editor, you can [download your preferred editor plugin](https://mozilla.github.io/nunjucks/templating.html#syntax-highlighting).
 
-> **INFO**: **docs_gm** provides a number of Templates you can inspect to learn about.
+> **INFO**: **docs_gm** provides a number of Templates you can inspect to learn about. For example, you can inspect the code for the `docs_gm-basic` included template [from here](https://github.com/jhm-ciberman/docs_gm/tree/master/templates/docs_gm-basic)
 
 You can use any [tag supported by Nunjucks](https://mozilla.github.io/nunjucks/templating.html) inside you HTML:
 
 ```html
 <h1>Welcome to the {{ project.name }} documentation!</h1>
+<p>This is the documentation for the {{ script.name }} script.</p>
 ```
 
 Will be rendered as:
 
 ```html
 <h1>Welcome to the My Awesome Project documentation!</h1>
+<p>This is the documentation for the scr_my_super_script script.</p>
 ```
 
-For example, if you want to show a list with all the scripts names in a OnePage Design to create for example a Table of contents, you can use:
+For example, if you want to show a list with all the scripts name to create for example a Table of contents, you can use:
 
 ```html
 <h1>Table of contents</a>
@@ -117,30 +107,42 @@ For example, if you want to show a list with all the scripts names in a OnePage 
 
 As you can see, you can iterate over an array to access all the scripts.
 
+However, it is highly advisable for you to ckeck the [included template](https://github.com/jhm-ciberman/docs_gm/tree/master/templates/docs_gm-basic) to learn from it.
+
 ## Template exposed global variables
 
 When rendering a template, docs_gm exposes a set of global variables that you can use:
 
 - `project`: **{DocProject}** The DocProject object representing the GameMaker Project that you are creating the documentation for.
-- `resource`: **{DocResource}** A DocResource object (DocFolder or DocScript) representing the SINGLE game maker resource that your must document in the current template page. To know what kind or resource it is you can access to `resource.type` as shown below.
-
-
-```html
-{% if resource.type == "script" %}
-    <p>Documentation for the script: {{ resource.name }}</p>
-{% elif resource.type == "folder" %}
-    <p>Documentation for the folder: {{ resource.name }}</p>
-{% else %}
-    <p>Documentation for the unknown resource: {{ resource.name }}</p>
-{% endif %}
-```
-
+- `resource`: **{DocResource}** A DocResource object (DocFolder or DocScript) representing the SINGLE game maker resource that your must document in the current template page. 
+- `script`: **{DocScript}** If the page that is currently being rendered is a script page, this global variable will contain a reference to the current script you must document. Otherwise, it will be null.
+- `folder`: **{DocFolder}** If the page that is currently being rendered is a folder page, this global variable will contain a reference to the current folder you must document. Otherwise, it will be null.
 
 See the documentation for DocResource for more information.
 
 Also, the following global functions are defined:
 
-- `linkTo(resource)` **{Function}** This function is available in all the njk files rendered with docs_gm. Check below for more info about `linkTo` function.
+- `linkTo(resource)` **{Function}** It will generate a relative link to the specified script or folder page. For example:
+
+```html
+<a href="{{ linkTo(script) }}">{{ script.name }}</a>
+```
+Will be rendered as:
+
+```html
+<a href="../path/to/resource/scr_my_script_name.html">scr_my_script_name</a>
+```
+
+- `asset(path)` **{Function}** This function generates an url to the asset (css/js/image) file. For example: 
+
+```
+<link href="{{ asset('css/styles.css') }}" rel="stylesheet">
+```
+Will be rendered as:
+```
+<link href="../path/to/css/styles.css" rel="stylesheet">
+```
+
 
 ### DocProject
 
@@ -157,6 +159,10 @@ Base type that represents a generic game maker resource (or folder) on the proje
 - `name`: **{ string }** The name of the resource. Examples: `"spr_wall"`, `"my_super_folder"`, `"scr_walljump"`.
 - `parent` **{ DocFolder | null }** The parent folder. For the `project.root` folder (for example the root "scripts" folder), this value is allways null.
 - `fullpath` **{ string }** The fullpath of the resource, relative to the `project.root` folder. For example: `"inventory_system/drawing/draw_inventory"`
+- `project` **{ DocProject }** The project object asociated to this resource
+- `anchor` **{ string }** A unique identifier for this resource. You must use this to generate id for the anchor links. For example `<h1 id="{{ script.anchor }}">{{ script.name }}</h1>`
+- `next` **{ DocResource | null}** The next sibling element in the parent folder or null if it is the last sibling.
+- `prev` **{ DocResource | null}** The previous sibling element in the parent folder or null if it is the first sibling.
 
 ### DocFolder
 
@@ -164,9 +170,10 @@ Base type that represents a generic game maker resource (or folder) on the proje
 
 Represents a single GameMaker folder or subfolder on the resource tree.
 
-- `description`: **{ string }** The description of the folder if present. (The default is an empty string `""`). See the `@module` tag for more info about folder descriptions. (Not implemented at the moment)
+- `description`: **{ string }** The description of the folder if present. (The default is an empty string `""`). See the `@module` tag for more info about folder descriptions.
 - `children`: **{ DocResource[] }** An array with all the direct children of that folder.
 - `all`: **{ DocResource[] }** Returns an array that contains ALL the DocResources including NESTED resources recursively. For example. If you have a parent folder with a script1 and a subfolder with script2 and script3, `parentFolder.all` will return `[DocScript (script1), DocScript (script2), DocScript (script3)]`
+- `isParentOf(resource)` **{ function, returns boolean}** A function that returns true or false if the specified resource is a direct or indirect child of this folder. 
 
 ### DocScript
 
@@ -205,44 +212,6 @@ Represents a single script usage Example
 - `code`: **{string}** The code for the Example
 - `caption`: **{string}** The example caption (not supported for now, wait for a next update)
 
-## LinkTo(docResource) function
-
-This global function is available in any nunjucks template file rendered with `docs_gm`.
-
-You can pass a DocResource object (DocScript or DocFolder) and it will generate a relative link to that resource, and will tell docs_gm that you want to render an HTML page for that resource.
-
-For example:
-
-```html
-    {# Prints the table of contents #}
-    <ul id="table-of-contents">
-
-    {# Loops over each direct child resource on the base "scripts" folder in the project #}
-
-    {% for resource in project.root.children %}
-
-        <a href="{{ linkTo(resource) }}">
-            <li>{{ resource.name }}</li>
-        </a>
-
-    {% endfor %}
-
-    </ul>
-```
-
-When `linkTo(resource)` it will do two things:
-
-- Will generate and return a relative link to the html page for the given resource.
-- It will tell the docs_gm system that you want to render another HTML page for that given resource.
-
-Example. If you want to create a link to the first child resource on the project root folder:
-
-```html
-   <a href="{{ linkTo(project.root.children[0]) }}">Link</a>
-```
-
-Assuming that the first children in the scripts folder on your project is another folder then a new page will be rendered using the file defined in the `"index": "my-index.njk"` property on the `template.json` file.
-
 ## Using custom templates from NPM (recommended)
 
 If you want to download a custom template made by another, simply find the template you want to use (Must be published as an npm package) and install it globally with:
@@ -254,7 +223,7 @@ npm install --global docs_gm-my-template-name
 Then you can use `"template": "my-template-name"` from your `docs_gm.json` file, or change it from the console with:
 
 ```bash
-docs_gm generate --template my-template-name
+docs_gm generate --template=my-template-name
 ```
 
 ## Using custom templates locally from a folder
@@ -278,8 +247,7 @@ Then, change in your `docs_gm.json` file, the `templatesFolder` path to point to
 Then, you can change the Template name and design name to use your custom template:
 
 ```json
-    "templateName": "super-template",
-    "design": "red-onepage",
+    "template": "super-template",
 ```
 
 <!-- {% endraw %} -->
