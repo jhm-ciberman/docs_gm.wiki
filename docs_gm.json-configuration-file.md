@@ -12,14 +12,19 @@ The `docs_gm.json` file looks like this:
 
 ```json
 {
+        "name": "My awesome project",
 	"pattern": "**/*",
 	"root": "scripts",
-	"warnUnrecognizedTags": true,
+        "parser": {
+	        "warnUnrecognizedTags": true,
+                "mergeDuplicateParams": true,
+        }
 	"output": {
-		"design": "",
 		"template": "basic",
 		"outputFolder": "./docs/",
-		"templatesFolder": ""
+		"templatesFolder": "",
+		"scriptPages": true,
+		"folderPages": true
 	},
 	"scripts": {
 		"markUnderscoreScriptsAsPrivate": true,
@@ -74,6 +79,10 @@ The `docs_gm.json` file looks like this:
 
 # ProjectConfig
 
+- `"name"` (Type: string. Default: Your game maker project name)
+
+The project's name to display
+
 - `"pattern"` (Type: string. Default: `"**/*"`)
 
 Specifies a glob pattern that will match the files in the Game Maker project resource tree. 
@@ -85,9 +94,9 @@ If you want to match resources starting with "`abc_`" then you can set `"pattern
 Defines the root directory on the GM Project resource tree. By default is the `"scripts"` directory.
 Example: `"root": "scripts/tweenline"` will create docs fot all the scripts on the `tweenline` subdirectory of the GM project.
 
-- `"warnUnrecognizedTags"` (Type: boolean. Default: `true`)
+- `"parser"` (Type: ParserConfig object, see below)
 
-Will show a warning on the console when an unrecognized JSDoc tag is found on the documentation, so you can fix it. (default: true)
+An object with configuration for the GML parser
 
 - `"output"` (Type: OutputConfig object, see below)
 
@@ -97,15 +106,21 @@ An object with configuration related the the output of the documentation and the
 
 An object with configuration related the the validation of scripts to generate the documentation.
 
+# ParserConfig object
+
+- `"warnUnrecognizedTags"` (Type: boolean. Default: `true`)
+
+Will show a warning on the console when an unrecognized JSDoc tag is found on the documentation, so you can fix it.
+
+- `"mergeDuplicateParams"` (Type: boolean. Default: `true`)
+
+If true, the arguments with the same name will be merged.
+
 # OutputConfig object
 
 - `"template"` (Type: string, Default: `"basic"`) 
 
 The name of the template to use. 
-
-- `"design"` (Type: string,  Default: `""`, meaning that) 
-
-The name of the design to use. By default, the default design for that template will be used
 
 - `"outputFolder"` (Default: `"./docs/"`)
 
