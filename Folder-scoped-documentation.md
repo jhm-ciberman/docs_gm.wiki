@@ -33,6 +33,6 @@ Inside FOLDER_inventory_system script you can write something like this:
  */
 ```
 
-Then you can use any template with a design that supports modules. (For example the `docs_gm-basic` Template has `modules-onepage` and `modules-multipage` designs.)
+Note that you need to activate the option `"folderPages"` inside your `docs_gm.json` or pass the argument as a command line option. For example: `docs_gm generate . --folderPages=true`
 
 > Note: you can create multiple subfolders and document each one with one `MODULE_` or `FOLDER_` script inside each subfolder.
