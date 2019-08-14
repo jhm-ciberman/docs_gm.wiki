@@ -17,8 +17,8 @@ The `docs_gm.json` file looks like this:
 	"root": "scripts",
         "parser": {
 	        "warnUnrecognizedTags": true,
-                "mergeDuplicateParams": true,
-        }
+                "mergeDuplicateParams": true
+        },
 	"output": {
 		"template": "basic",
 		"outputFolder": "./docs/",
