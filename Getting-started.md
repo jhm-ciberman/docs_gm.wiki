@@ -96,8 +96,27 @@ docs_gm init
 
 You must follow the instructions that appears on the console and then you can edit the configuration file with any text editor and re-run `docs_gm generate`.
 
-You can also override some specific configuration using the arguments on the console. For example, to change the design to use:
+You can also override some specific configuration using the arguments on the console: 
 
 ```bash
-docs_gm generate --design myDesignName
+docs_gm generate [folder]
+
+Generates the documentation HTML files for the specified project path
+
+Options:
+  --version       Shows version number                                [boolean]
+  --help          Shows help                                          [boolean]
+  --template      The template name to use                             [string]
+  --outputFolder  The output folder of the documentation               [string]
+  --pattern, -p   The glob pattern to use to include files in the project
+                  documentation                                        [string]
+  --root          The project root GameMaker folder. For example, if you want to
+                  document your inventory system, you can use
+                  "scripts/inventory_system/"                          [string]
+  --noOpen        The documentation will not be opened on the browser after the
+                  generation                         [boolean] [default: false]
+  --scriptPages   If true, it will generated one page for each script in the
+                  project.                            [boolean] [default: true]
+  --folderPages   If true, it will generated one page for each folder in the
+                  project.                            [boolean] [default: true]
 ```
