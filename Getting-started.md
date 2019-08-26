@@ -60,12 +60,13 @@ docs_gm supports both `/// triple slash comments` and `/** JSDoc single line and
 
 The following JSDoc tags are supported by gm_docs:
 
-- [`@description`, `@desc`, and inline description (like the above example)](http://usejsdoc.org/tags-description.html)
-- [`@param`, `@arg`, `@argument`](http://usejsdoc.org/tags-param.html)
-- [`@returns`, `@return`](http://usejsdoc.org/tags-returns.html)
-- [`@private`](http://usejsdoc.org/tags-private.html)
-- [`@function`, `@func`, `@method`](http://usejsdoc.org/tags-function.html)
-- [`@example`](http://usejsdoc.org/tags-example.html)
+- [`@description`, `@desc`, and inline description (like the above example)](https://jsdoc.app/tags-description.html)
+- [`@param`, `@arg`, `@argument`](https://jsdoc.app/tags-param.html)
+- [`@returns`, `@return`](https://jsdoc.app/tags-returns.html)
+- [`@private`](https://jsdoc.app/tags-private.html)
+- [`@function`, `@func`, `@method`](https://jsdoc.app/tags-function.html)
+- [`@example`](https://jsdoc.app/tags-example.html)
+- [`{@link}`, `{@linkcode}`, `{@linkplain}`](https://jsdoc.app/tags-inline-link.html)
 - More tags will be supported in the next updates
 
 ### > Second: Run gm_docs from the command line
@@ -120,3 +121,25 @@ Options:
   --folderPages   If true, it will generated one page for each folder in the
                   project.                            [boolean] [default: true]
 ```
+
+# Inline links
+
+To add an inline link inside the documentation simply use the [`{@link}`](https://jsdoc.app/tags-inline-link.html) JSDoc inline tag. For example:
+
+```js
+/// my_second_script();
+/**
+ * This script is complementary to {@link my_script}. It also makes coffee. 
+ * For more information, check {@link https://yourwebsite.com/tutorial|This amazing tutorial}
+ */
+```
+
+Syntax:
+
+```
+{@link namepathOrURL}
+{@link namepathOrURL|link text}
+{@link namepathOrURL link text (after the first space)}
+```
+
+You can also use `{@linkcode}` to show the link in a monospaced font. Or `{@linkplain}` as an alias of `{@link}`.
